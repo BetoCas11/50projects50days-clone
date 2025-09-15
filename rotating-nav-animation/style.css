@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css?family=Lato&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: #333333;
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+}
+
+main {
+    inline-size: 100%;
+    min-block-size: 100vb;
+    background-color: #fafafa;
+    padding: 50px;
+    transform-origin: 0% 0%;
+    transition: transform 500ms linear;
+    &:has( > aside > button.menu > label > input:checked) {transform: rotate(-20deg);}
+    & article{
+        inline-size: 100%;
+        block-size: 100%;
+        max-inline-size: 1000px;
+        margin-inline: auto;
+        margin-block: 50px;
+        & header{
+            inline-size: 100%;
+            & h1{
+                font-size: 32px;
+                color: #222;
+            }
+            & small {font-style: italic;}
+        }
+        & p{
+            inline-size: 100%;
+            line-height: 1.5;
+            margin-block: 16px;
+        }
+        & h3 {
+            margin-block: 1em;
+        }
+        & figure{
+            inline-size: 100%;
+            & img{
+                inline-size: 100%;
+                aspect-ratio: 500 / 333;
+            }
+        }
+    }
+    & aside{
+        position: fixed;
+        top: 0;
+        left: 0;
+        inline-size: max-content;
+        block-size: 100%;
+        & button.menu{
+            inline-size: 200px;
+            block-size: 200px;
+            border-radius: 50%;
+            translate: -100px -100px;
+            background-color: #ff7979;
+            border: none;
+            transition: rotate 500ms linear;
+            position: relative;
+            &:has( > label > input:checked){rotate: -155deg;}
+            & label{
+                inline-size: 100%;
+                block-size: 100%;
+                & .menu__container-show{
+                    position: absolute;
+                    inline-size: 25px;
+                    block-size: 30px;
+                    align-content: center;
+                    cursor: pointer;
+                    bottom: 38px;
+                    right: 50px;
+                    & div.show{
+                        position: absolute;
+                        inline-size: 100%;
+                        block-size: 4px;
+                        background-color: #fff;
+                        border-radius: 10px;
+                        &::before, &::after{
+                            content: "";
+                            position: absolute;
+                            inline-size: inherit;
+                            block-size: inherit;
+                            background-color: inherit;
+                            top: -8px; 
+                            left: 0;
+                        }
+                        &::after{top: 8px;}
+                    }
+                }
+                & div.hidden{
+                    position: absolute;
+                    bottom: 145px;
+                    right: 125px;
+                    inline-size: 25px;
+                    block-size: 4px;
+                    background-color: #fff;
+                    rotate: 45deg;
+                    cursor: pointer;
+                    &::before{
+                        content: "";
+                        position: absolute;
+                        inline-size: inherit;
+                        block-size: inherit;
+                        background-color: inherit;
+                        rotate: -90deg;
+                        right: 0;
+                        cursor: pointer;
+                    }
+                }
+            }
+        }
+    }
+}
+
+footer{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    block-size: 100%;
+    & nav{
+        & ul{
+        --metric: 38px;
+        position: absolute;
+        bottom: 85px;
+        font-size: large;
+        font-weight: 900;
+        & li{
+            margin-inline-start: var(--metric);
+            list-style: none;
+            color: #fff;
+            translate: -125px;
+            transition: translate 300ms linear;
+            &:not(:last-child){margin-block-end: 40px;}
+            &:nth-child(2){
+                margin-inline-start: calc(var(--metric) + 10px);
+                transition-delay: 150ms;
+            }
+            &:last-child{
+                margin-inline-start: calc(var(--metric) + 20px);
+                transition-delay: 200ms;
+            }
+        }
+    }
+    } 
+}
+
+.show-Contacts{
+    & li{
+        translate: 0;
+        transition-duration: 500ms;
+    }
+}

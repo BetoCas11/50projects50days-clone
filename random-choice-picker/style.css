@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css?family=Muli&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    --primary-color: #2b88f0;
+    inline-size: 100%;
+    block-size: 100vb;
+    align-content: center;
+    background-color: var(--primary-color);
+    overflow-x: hidden;
+    font-family: 'Muli', sans-serif;
+    & > * { margin-inline: auto; }
+    & header  {
+        text-align: center;
+        color: white;
+        font-size: 20px;
+        & h2 { font-size: inherit; }
+    }
+    & textarea{
+        margin-block: 20px;
+        box-sizing: content-box;
+        inline-size: 505px;
+        block-size: 85px;
+        display: block;
+        resize: none;
+        padding: 10px;
+        font-family: inherit;
+        font-size: 16px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--primary-color) black;
+    }
+    & section.results-tags{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 5px;
+        inline-size: 525px;
+        block-size: auto;
+        & output {
+            background-color: #f0932b;
+            color: white;
+            border-radius: 50px;
+            padding: 10px 20px;
+            margin-block-end: 10px;
+            &.change-color{
+                background-color: #273c75;
+            }
+        }
+    }
+}

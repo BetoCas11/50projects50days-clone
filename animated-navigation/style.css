@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css?family=Muli&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    font-family: 'Muli', sans-serif;
+    inline-size: 100%;
+    block-size: 100vb;
+    background-image: linear-gradient(#eafbff 50%, #5290f9 50%);
+    align-content: center;
+
+    & nav{
+        & ul{
+            max-inline-size: 350px;
+            block-size: 70px;
+            margin-inline: auto;
+            padding: 20px;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            column-gap: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            transition: max-inline-size 600ms linear;
+            &:has( > li:last-child > label + input:checked ){
+                max-inline-size: 80px;
+
+                &:last-child {
+
+                    & label{
+                        translate: -139px 0;
+                        &::before, &::after{
+                            transition: rotate 1.2s linear,
+                                        translate 50ms linear;
+                        }
+                        &::before{
+                            translate: 0% -80%;
+                            rotate: -990deg;
+                        } 
+                        &::after{
+                            translate: 0% -20%;
+                            rotate: 810deg;
+                        }
+                    }
+                }
+                & li:not(:last-child){
+                    transition: scale 100ms linear 600ms,
+                                transform 600ms linear,
+                                translate 600ms linear;
+                    scale: 0;
+                    transform: rotateY(360deg);
+                    translate: 420%;
+                }
+            }
+            & li{
+                display: block;
+                translate: 0 0;
+                transform-style: preserve-3d;
+                perspective-origin: 0% 0%;
+                perspective: 300px;
+                transition: transform 600ms linear 100ms,
+                            translate 600ms linear,
+                            scale 100ms linear ,
+                            display 100ms linear 700ms allow-discrete; 
+                & a{
+                    text-decoration: none;
+                    color: inherit;
+                    &:active{  color:  inherit; }
+                }
+                &:last-child{
+                    inline-size: 30px;
+                    block-size: 30px;
+                    & label{
+                        display: block;
+                        inline-size: 30px;
+                        block-size: 30px;
+                        position: relative;
+                        cursor: pointer;
+                        transition: translate 600ms linear;
+                        &::before, &::after{
+                            content: '';
+                            position: absolute;
+                            top: 50%;
+                            left: 50%;
+                            translate: -50% -50%;
+                            inline-size: 2px;
+                            block-size: 20px;
+                            background-color: #5290f9;
+                            rotate: 45deg;
+                            transition: rotate 1.2s linear,
+                                        translate 50ms linear 1.2s;
+                        }
+                        &::after{
+                            rotate: -45deg;
+
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

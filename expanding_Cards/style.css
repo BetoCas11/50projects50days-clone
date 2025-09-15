@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css?family=Muli&display=swap');
+body{
+    font-family: 'Muli', sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    inline-size: 100%;
+    block-size: 100vb;
+    align-content: center;
+}
+
+main{
+    inline-size: 90%;
+    block-size: 82%;
+    margin-inline: auto;
+    display: flex;
+    column-gap: 15px;
+    container: main-container / inline-size;
+    & figure{
+        position: relative;
+        margin: 0;
+        flex-basis: calc(100% / 15);
+        cursor: pointer;
+        transition: flex 700ms ease-in;
+        @container main-container (width <= 480px){
+            &:nth-child(4), &:nth-child(5){
+                display: none;
+            }
+        }
+        & img{
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            border-radius: 50px;
+        }
+        & figcaption{
+            opacity: 1;
+            inline-size: calc(100% - 20px);
+            overflow: hidden;
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            & h2{
+                opacity: 0;
+                color: white;
+                font-size: 24px;
+                transition: opacity 700ms ease-in ;
+            }
+        }
+        &.active{
+            flex-grow: 1;
+            & figcaption h2{
+                opacity: 1;
+
+            }
+        }
+    }
+}
+

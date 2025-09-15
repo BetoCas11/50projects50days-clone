@@ -1,0 +1,32 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+main{
+    inline-size: 100%;
+    block-size: 100vb;
+    background-color: #a164df;
+    align-content: center;
+    & section{
+        inline-size: 75%;
+        block-size: max-content;
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        place-items: center;
+        row-gap: 20px;
+        & button{
+            background-color: #6c38a0;
+            block-size: 78px;
+            color: white;
+            padding: 24px 48px;
+            border: none;
+            border-radius: 5px;
+            font-size: 20px;
+            cursor: pointer;
+            &:hover{opacity: 0.8;}
+        }
+    }
+}

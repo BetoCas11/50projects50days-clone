@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css?family=Muli&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+    background-color: #f0f0f0;
+    font-family: 'Muli', sans-serif;
+}
+
+main{
+    inline-size: 100%;
+    block-size: calc(100vb - 50px);
+    padding-inline: 10px;
+    & header{
+        text-align: center;
+        margin-block: 50px 35px;
+    }
+    & details{
+        max-inline-size: 600px;
+        margin-block: 20px;
+        margin-inline: auto;
+        border: 1px solid #9fa4a8;
+        border-radius: 10px;
+        padding: 30px;
+        transition: box-shadow 300ms ease,
+                    background-color 300ms ease;
+        position: relative;
+        overflow: hidden;
+        &[open]{
+            background-color: #ffffff;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1), 0 3px 6px rgba(0, 0, 0, 0.1);
+            & summary::after{
+                content: '❌';
+            }
+        }
+        & summary{
+            font-weight: bold;
+            font-size: 19px;
+            position: relative;
+            list-style: none;
+            & p{
+                inline-size: 85%;
+            }
+            &::after{
+                position: absolute;
+                right: 0;
+                top: 0;
+                content: '^';
+                rotate: 180deg;
+                inline-size: 30px;
+                block-size: 100%;
+                text-align: center;
+                align-content: center;
+                font-weight: bolder;
+                cursor: pointer;
+            }
+        }
+        & div {
+            &::before, &::after{
+                position: absolute;
+                content: '\f075';
+                font-family: 'Font Awesome 5 Free';
+                font-size: 7rem;
+                color: #2ecc71;
+                opacity: 30%;
+                bottom: 0;
+                left: 4%;
+            }
+            &::before{
+                transform: scaleX(-1);
+                top: -10px;
+                left: -7%;
+            }
+            & p{
+                margin-block-start: 30px;
+            }
+        }
+    }
+}

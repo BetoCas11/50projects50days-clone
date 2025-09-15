@@ -1,0 +1,46 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: #765bee;
+    min-block-size: 100vb;
+    align-content: center;
+}
+
+search{
+    --size-height: 50px;
+    inline-size: max-content;
+    block-size: var(--size-height); 
+    margin-inline: auto;
+    display: flex;
+    & input{
+        inline-size: 0;
+        block-size: 100%;
+        padding: 0;
+        border: none;
+        transition: inline-size 300ms ease;
+        & , &::placeholder{font-size: 18px;}
+        &:focus-visible{ outline: none; }
+        &.show{
+            inline-size: 200px;
+            padding: 15px;
+        }
+    }
+    & label{
+        inline-size: 50px;
+        block-size: 100%;
+        background-color: #fff;
+        font-size: 18px;
+        text-align: center;
+        cursor: pointer;
+        & i{
+            font-size: 25px;
+            align-content: center;
+            inline-size: 100%;
+            block-size: 100%;
+        }
+    }
+}
