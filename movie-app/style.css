@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;400&display=swap');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+    --primary-color-bg: #22254b;
+    --secondaty-color-bg: #373b69;
+    font-family: 'Poppins', sans-serif;
+}
+header{
+    inline-size: 100%;
+    block-size: 77px;
+    padding: 16px;
+    align-content: center;
+    background-color: var(--secondaty-color-bg);
+    & nav form{
+     & input[type="search"]{
+        background-color: transparent;
+        inline-size: 238px;
+        block-size: 45px;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 50px;
+        border: 2px solid #22254b;
+        margin-inline-start: calc(100% - 250px);
+        font-family: inherit;
+        font-size: inherit;
+
+        &::placeholder{  color: #7378b9;}
+        &:focus{
+            outline: none;
+            background-color: var(--primary-color-bg);
+        }
+     }
+    }
+}
+
+main{
+    min-block-size: calc(100vb - 77px);
+    background-color: var(--primary-color-bg);
+    & section.movies{
+        inline-size: 100%;
+        block-size: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        padding: 16px;
+        & figure{
+            inline-size: 300px;
+            block-size: 590px;
+            background-color: var(--secondaty-color-bg);
+            border-radius: 5px;
+            position: relative;
+            cursor: pointer;
+            &:has(:hover){
+                & figcaption{
+                    padding: 20px;
+                    block-size: 60%;
+                }
+            }
+            & header{
+                block-size: 20%;
+                color: white;
+                display: flex;
+                & h3{
+                    inline-size: 175px;
+                    block-size: 100%;
+                    overflow-y: hidden;
+                    align-content: center;
+                }
+                & span{
+
+                    align-content: center;
+                    block-size: 100%;
+                    inline-size: calc(100% - 175px);
+                    & strong{
+                        display: block;
+                        inline-size: max-content;
+                        margin-inline: auto;
+                        padding: 4px 8px;
+                        background-color: var(--primary-color-bg);
+                        &.bad{color: red;}
+                        &.medium{color: orange;}
+                        &.great{color: lightgreen;}
+                    }
+                }
+            }
+            & img{
+                inline-size: 100%;
+                block-size: 80%;
+                object-fit: cover;
+            }
+            & figcaption{
+                position: absolute;
+                background-color: white;
+                inline-size: 100%;
+                block-size: 0;
+                padding: 0;
+                bottom: -6px;
+                align-content: center;
+                text-align: center;
+                overflow-y: hidden;
+                transition: block-size 300ms ease-in,
+                            padding 300ms ease-in;
+                & p{
+                    inline-size: 100%;
+                    block-size: calc(100% - 29px);
+                    overflow-y: scroll;
+                    scrollbar-width: none;
+                    align-content: center;
+                }
+            }
+        }
+    }
+}
