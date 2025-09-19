@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css?family=Heebo:300&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+    color-scheme: dark light;
+    --color-theme: #111111;
+    background: light-dark(white, var(--color-theme));
+    transition: background 500ms ease-in;
+    font-family: 'Heebo', sans-serif;
+    &:has(header > button > input:checked){
+        color-scheme: light light;
+        & header button label::before{
+            content: "Dark";
+        }
+    }
+}
+
+header{
+    & button{
+        display: block;
+        margin-inline: auto;
+        margin-block: 100px;
+        background-color: light-dark(var(--color-theme) ,white);
+        color: light-dark(white, #333 );
+        border-radius: 5px;
+        cursor: pointer;
+        border: none;
+        & label{
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            cursor: pointer;
+            padding: 8px 12px;
+            &::before{
+                content: "Light";
+            }
+        }
+    }
+}
+
+main{
+    block-size: calc(100vb - 235px);
+    padding-block-start: 8%;
+    & .clock{
+        --size-clock: 200px;
+        --total-hours: calc(360deg / 12);
+        --total-minutes: calc(360deg / 60);
+        --current-hour: 0;
+        --current-minute: 0;
+        --current-second: 0;
+        inline-size: var(--size-clock);
+        block-size: var(--size-clock);
+        margin-inline: auto;
+        border-radius: 100%;
+        position: relative;
+        & :where( .center-point, .clock-hands){
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            background-color: light-dark(var(--color-theme) ,white );
+
+        }
+        & .center-point{
+            --center-size: 5px;
+            inline-size: var(--center-size);
+            block-size: var(--center-size);
+            outline: 2px solid red;
+            border-radius: 100%;
+            z-index: 5;
+        }
+        & .clock-hands{
+            inline-size: calc(var(--size-clock) / 2);
+            block-size: 3px;
+            transform-origin: left;
+            transition: transform 1s ease;
+            &.hour-hand{
+                z-index: 1;
+                inline-size: calc(var(--size-clock) / 3);
+                transform: translate(50%, 0) rotate(calc((var(--total-hours) * var(--current-hour)) - 90deg));
+            }
+            &.minute-hand{
+                z-index: 3;
+                transform: translate(50%, 0) rotate(calc((var(--total-minutes) * var(--current-minute) ) - 90deg));
+            }
+            &.second-hand{
+                z-index: 3;
+                transform: translate(50%, 0) rotate( calc((var(--total-minutes) * var(--current-second) ) - 90deg));
+                background-color: red;
+            }
+        }
+    }
+    & :where( time, p){
+        display: block;
+        color: light-dark(var(--color-theme) ,white );
+        text-align: center;
+    }
+    & time{
+        font-size: 60px;
+    }
+    & p{
+        color: #aaa;
+        & span.date-number{
+            font-size: 12px;
+            display: inline-block;
+            inline-size: 18px;
+            block-size: 18px;
+            vertical-align: middle;
+            border-radius: 50%;
+            color: light-dark(white, var(--color-theme));
+            background-color: light-dark(var(--color-theme), white );
+        }
+    }
+    
+}

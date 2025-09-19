@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Theme Clock</title>
+</head>
+<body>
+    <header>
+        <button>
+            <label for="toggle-mode"> Mode</label>
+            <input type="checkbox" hidden id="toggle-mode">
+        </button>
+    </header>
+    <main>
+        <div class="clock">
+            <div class="clock-hands hour-hand"></div>
+            <div class="clock-hands minute-hand"></div>
+            <div class="clock-hands second-hand"></div>
+            <div class="center-point"></div>
+        </div>
+        <time></time>
+        <p><span class="day"></span><span class="date-number"></span></p>
+    </main>
+    <script src="./main.js"></script>
+</body>
+</html>
