@@ -1,0 +1,50 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+    --posX: 50%;
+    --posY: 50%; 
+
+    background-color: #000000;
+    block-size: 100vb;
+    align-content: center;
+    & button{
+        display: block;
+        margin-inline: auto;
+        inline-size: 145px;
+        block-size: 60px;
+        background-color: #800080;
+        color: white;
+        border: none;
+        font-size: 14px;
+        letter-spacing: 2px;
+        position: relative;
+        overflow: hidden;
+        & .circle{
+            position: absolute;
+            left: var(--posX);
+            top: var(--posY);
+            translate: -50% -50%;
+            inline-size: 40px;
+            aspect-ratio: 1 / 1;
+            border-radius: 100%;
+            background-color: white;
+            scale: 0;
+            opacity: 1;
+            &.show-circle{
+                animation: show-ripple 500ms ease-out running;
+            }
+        }
+
+    }
+}
+
+@keyframes show-ripple {
+    to{
+        scale: 5;
+        opacity: 0;
+    }
+}
