@@ -1,0 +1,40 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    block-size: 100vb;
+    background-color: #4682b4;
+    align-content: center;
+    container: main / inline-size;
+    & ul{
+        display: flex;
+        list-style: none;
+        justify-content: center;
+        gap: 20px;
+        @container main (width <= 805px){
+            align-items: center;
+            flex-direction: column;
+        }
+        & li{
+            inline-size: 145px;
+            aspect-ratio: 1 / 1;
+            background-color: #fff;
+            border: 3px solid black;
+            align-content: center;
+            &:has( .container-drag) { cursor: pointer; }
+            &.selected{
+                background-color: #333;
+                border: 2px dashed white ;
+            }
+            & .container-drag{
+                inline-size: 100%;
+                aspect-ratio: 1 / 1;
+                background: url('./assests/photo.jpg') no-repeat center center / cover;;
+                margin-inline: auto;
+            }
+        }
+    }
+}
