@@ -1,0 +1,43 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    block-size: 100vb;
+    align-content: center;
+    background: #2c3e50;
+    & .loader{
+        inline-size: 100px;
+        aspect-ratio: 1 / 1;
+        margin-inline: auto;
+        position: relative;
+        &::before, &::after{
+            content: "";
+            position: absolute;
+            inline-size: 100%;
+            block-size: 100%;
+            background-color: #fff;
+            clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+        }
+        &::before{
+            animation: rotatePolygon 2s ease infinite 510ms;
+        }
+        &::after{
+            rotate: 90deg;
+            animation: rotatePolygonB 2s ease infinite;
+        }
+    }
+}
+
+@keyframes rotatePolygon{
+    to{
+        rotate: 360deg;
+    }
+}
+@keyframes rotatePolygonB{
+    to{
+        rotate: 440deg;
+    }
+}
