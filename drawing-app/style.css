@@ -1,0 +1,48 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+main{  
+    min-block-size: 100vb; 
+    align-content: center;
+}
+
+canvas{
+    display: block;
+    margin-inline: auto;
+    border: 1px solid blue;
+}
+
+section.custom-tools{
+    display: flex;
+    justify-content: space-between;
+    max-inline-size: 702px;
+    block-size: 85px;
+    padding: 16px;
+    margin-inline: auto;
+    background-color: steelblue;
+    border: 1px solid slateblue;
+    font-size: 32px;
+    & div{
+        display: flex;
+        column-gap: 10px;
+        & :where( button, input){
+            inline-size: 50px;
+            block-size: 50px;
+            padding: 4px;
+            border: none;
+            font-size: inherit;
+            text-align: center;
+        }
+        & > *:not( input[type='number']){
+            cursor: pointer;
+        }
+        & input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    }
+}
