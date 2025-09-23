@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css?family=Open+Sans');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+    font-family: 'Open Sans', sans-serif;
+}
+
+header{
+    inline-size: 100%;
+    block-size: 83px;
+    background-color: #222222;
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    &:has( nav){
+        animation: changeNav ease-in;
+        animation-timeline: scroll(root block);
+        & nav{
+            animation: changeColor ease-in;
+            animation-timeline: scroll(root block);
+        }
+    }
+    & nav{
+        max-inline-size: 1200px;
+        display: flex;
+        block-size: 100%;
+        justify-content: space-between;
+        align-items: center;
+        margin-inline: auto;
+        padding-block: 20px;
+        color: white;
+        & h2{
+            padding-inline-start: 15px;
+            text-align: center;
+            &:hover{
+                font-weight: bold;
+                color: #c0392b;
+            }
+            & a{
+                font-size: 32px;
+            }
+        }
+        & a{
+            text-decoration: none;
+            color: inherit;
+            font-size: 16px;
+            transition: color 300ms ease-in-out,
+                        font-weight 300ms ease-in-out;
+        }
+        & ul{
+            list-style: none;
+            display: flex;
+            padding-inline-end: 15px;
+            column-gap: 30px;
+            & li{
+                &:first-child{
+                    color: #c0392b;
+                    font-weight: bold;
+                }
+                &:hover{
+                    color: #c0392b;
+                    font-weight: bold;
+                }
+            }
+
+        }
+    }
+}
+
+main{
+    block-size: 100vb;
+    & section{
+        &:first-child{
+            block-size: 100%;
+            align-content: center;
+            text-align: center;
+            color: white;
+            background: url('./assests/download.jpg') no-repeat bottom center / cover;
+            position: relative;
+            &::before{
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                inline-size: 100%;
+                block-size: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+            }
+            & header{
+                position: absolute;
+                inline-size: 100%;
+                block-size: 100%;
+                align-content: center;
+                background-color: transparent;
+                z-index: 1;
+                & h1{
+                    font-size: 46px;
+                    font-weight: bold;
+                    margin-block: -20px 20px;
+                }
+                & p{
+                    font-size: 20px;
+                    letter-spacing: 1px;
+                }
+            }
+        }
+        &:last-child{
+            max-inline-size: 1200px;
+            margin-block-start: 20px;
+            margin-inline: auto;
+            padding-block-end: 50px;
+            & h3{
+                font-size: 24px;
+                margin-block-end: 20px;
+            }
+            & p{
+                color: #555;
+                line-height: 30px;
+                letter-spacing: 1.2px;
+                &:first-of-type{
+                    margin-block-end: 20px;
+                }
+            }
+        }
+    }
+}
+
+@keyframes changeNav {
+    to{
+        block-size: 53px;
+        background-color: white;
+    }
+}
+
+@keyframes changeColor {
+    to{
+        padding: 0;
+        color: black;
+    }
+}
