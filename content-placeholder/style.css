@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    block-size: 100vb;
+    background-color: #ecf0f1;
+    position: relative;
+    align-content: center;
+    font-family: 'Roboto', sans-serif;
+    & article{
+        inline-size: 100%;
+        max-inline-size: 350px;
+        block-size: 388px;
+        max-block-size: 500px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+        background-color: #fff;
+        margin-inline: auto;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        &:first-child{
+            z-index: 0;
+        }
+        & figure{
+            block-size: 200px;
+            & img{
+                inline-size: 100%;
+                block-size: 100%;
+                object-fit: cover;
+            }
+        }
+        & :where(h3, p, footer){
+            padding-inline: 30px;
+        }
+        & h3{ margin-block-start: 30px;}
+        & p{ 
+            margin-block: 10px 20px;
+            color: #777;
+        }
+        & footer{
+            block-size: 70px;
+            padding-block-end: 30px;
+            & figure{
+                block-size: 100%;
+                & > * {display:  inline-block;}
+                & img{
+                    inline-size: 40px;
+                    aspect-ratio: 1 / 1 ;
+                    border-radius: 100%;
+                    margin-inline-end: 10px;
+                }
+                & figcaption{
+                    vertical-align: super;
+                    & > * {
+                        display: block;
+                    }
+                    & small{
+                        color: #aaa;
+                    }
+                }
+            }
+        }
+        &.content-skeleton{
+            animation: hiddenCard 2.5s linear forwards;
+            & :where(figure, h3, p){
+                background: #ecf0f1 linear-gradient(
+                    to right,
+                    #f6f7f8 0%,
+                    #edeef1 10%,
+                    #f6f7f8 20%,
+                    #f6f7f8 100%
+                  ) center center / 200% 100%;
+                margin-inline: auto;
+                animation: skeleton 1s linear infinite;
+
+            }
+            & figure img{display:  none;}
+            & h3 {
+                inline-size: 290px;
+                block-size: 23px;
+            }
+            & p{
+                inline-size: 290px;
+                block-size: 38px;
+            }
+            & footer {
+                & figure{
+                    background: transparent;
+                    position: relative;
+                    & > * {display: inline-block;}
+                    &::before, figcaption{
+                        background: #ecf0f1 linear-gradient(
+                            to right,
+                            #f6f7f8 0%,
+                            #edeef1 10%,
+                            #f6f7f8 20%,
+                            #f6f7f8 100%
+                          ) center center / 200% 100%;
+                        animation: skeleton 1s linear infinite;
+                    }
+                    &::before{
+                        content: "";
+                        position: absolute;
+                        inline-size: 40px;
+                        aspect-ratio: 1 / 1;
+                        border-radius: 100%;                    
+                    }
+                    & figcaption{
+                        inline-size: 67px;
+                        block-size: 35px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes skeleton{
+    0% {
+      background-position: 50% 0;
+    }
+  
+    100% {
+      background-position: -150% 0;
+    }
+  }
+@keyframes hiddenCard {
+    to{
+        display: none;
+    }
+}
