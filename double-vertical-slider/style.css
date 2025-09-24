@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css?family=Open+Sans');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    --translate-slider: 0vb;
+    block-size: 100vb;
+    overflow: hidden;
+    display: flex;
+    font-family: 'Open Sans', sans-serif;
+    & section{
+        block-size: 100%;
+        align-content: center;
+        position: relative;
+        & button{
+            inline-size: 44px;
+            block-size: 48px;
+            cursor: pointer;
+            border: none;
+            background-color: #fff;
+            color: #aaa;
+            font-size: 16px;
+            position: absolute;
+            &:hover{
+                color: black;
+            }
+            & i{
+                inline-size: 100%;
+                block-size: 100%;
+                align-content: center;
+                padding: 15px;
+            }
+            &.btn-down{
+                right: 0;
+                top: 50%;
+            }
+            &.btn-up{
+                top: 45%;
+            }
+        }
+        & :where( .content-info article, .content-img figure){
+            transition: translate 500ms ease-in-out;
+        }
+        &.content-info{
+            inline-size: 35%;
+            background-color: var(--current-bg);
+            & article{
+                --current-bg: #fd3555; 
+                inline-size: 100%;
+                block-size: 100%;
+                align-content: center;
+                text-align: center;
+                color: white;
+                background-color: var(--current-bg);
+                translate: 0 calc( -300vb  - var(--translate-slider));
+                &:nth-of-type(3){ --current-bg: #252e33;}
+                &:nth-of-type(2){ --current-bg: #2a86ba;}
+                &:last-of-type{--current-bg: #ffb866;}
+                & h1{
+                    font-size: 40px;
+                    margin-block: -30px 10px;
+                }
+                & p{
+                    text-align: center;
+                }
+            }
+        }
+        &.content-img{
+            inline-size: 65%;
+            & figure{
+                --img-src: url('./assests/img1.jpg');
+                inline-size: 100%;
+                block-size: 100%;
+                background: var(--img-src) no-repeat center center / cover;
+                translate: 0 var(--translate-slider);
+                &:nth-child(2){--img-src: url('./assests/img2.jpg');}
+                &:nth-child(3){--img-src: url('./assests/img3.jpg');}
+                &:last-of-type{--img-src: url('./assests/img4.jpg');}
+            }
+        }
+    }
+}
