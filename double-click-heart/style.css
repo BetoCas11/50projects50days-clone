@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css?family=Oswald');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{  font-family: 'Oswald', sans-serif; }
+
+header{
+    text-align: center;
+    margin-block: 19px;
+    & h1{
+        font-size: 19px;
+        & span{
+            display: inline-block;
+            inline-size: 22px;
+            block-size: 20px;
+            background-color: red;
+            clip-path: path("M 11 4.21 C 15.4 -1.05, 22 6.84, 11 18.95 C 0 6.84, 6.6 -1.05, 11 4.21 Z");
+            vertical-align: bottom;
+            scale: 1.5 1;
+        }
+    }
+}
+
+main{
+    block-size: calc(100vb - 90px);
+    overflow: hidden;
+    & figure{
+        --currentPositionX: 0;
+        --currentPositionY: 0;
+        inline-size: 300px;
+        block-size: 440px;
+        margin-inline: auto;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+        cursor: pointer;
+        position: relative;
+        & img{
+            inline-size: 100%;
+            aspect-ratio: 30 / 44;
+            block-size: 100%;
+            user-select: none;
+        }
+        & svg{
+            position: absolute;
+            scale: 1.3 1;
+            z-index: 1;
+            top: var(--currentPositionY);
+            left: var(--currentPositionX);
+            translate: -50% -50%;
+            animation: scaleHearth 500ms ease-in-out forwards;
+        }
+    }
+}
+
+@keyframes scaleHearth {
+    100%{
+        scale: 5 4;
+        opacity: 0;
+    }
+}
