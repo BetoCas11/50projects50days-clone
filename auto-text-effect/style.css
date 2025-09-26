@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    block-size: 100vb;
+    background-color: #e9967a;
+    align-content: center;
+    position: relative;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    & header h1{}
+    & section{
+        font-size: 18px;
+        position: absolute;
+        inline-size: max-content;
+        padding: 10px 20px;
+        bottom: 20px;
+        left: 50%;
+        translate: -50% 0;
+        background-color: rgba(0, 0, 0, 0.1);
+        & input[type="number"]{
+            inline-size: 50px;
+            padding: 5px;
+            font-size: inherit;
+            background-color: darksalmon;
+            border: none;
+            text-align: center;
+            &:focus{
+                outline: none;
+            }
+        }
+    }
+}
