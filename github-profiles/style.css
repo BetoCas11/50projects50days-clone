@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;400&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    --bg-primary: #2a2a72;
+    --bg-content: #4c2885;
+    block-size: 100vb;
+    align-content: center;
+    background-color: var(--bg-primary);
+    font-family: 'Poppins', sans-serif;
+    container: fetch-get / inline-size;
+    & form{
+        max-inline-size: 700px;
+        block-size: 57px;
+        margin-inline: auto;
+        margin-block-end: 32px;
+        background-color: var(--bg-content);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 10px rgba(154, 160, 185, 0.05),
+                    0 15px 40px rgba(0, 0, 0, 0.1);
+        @container fetch-get (width <= 500px){
+            max-inline-size: 400px; 
+        }
+        & input[type='search']{
+            inline-size: 100%;
+            block-size: 100%;
+            padding: 16px;
+            background-color: transparent;
+            border: none;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            &:focus{
+                outline: none;
+            }
+            &::placeholder{
+                color: #a2bbbb;
+            }
+            &::-webkit-search-cancel-button{
+                cursor: pointer;
+            }
+        }
+    }
+    & section{
+        --show-content: none;
+        max-inline-size: 800px;
+        padding: 48px;
+        margin-inline: auto;
+        background-color: var(--bg-content);
+        display: var(--show-content);
+        border-radius: 20px;
+        gap: 25px;
+        @container fetch-get (width < 800px){
+            inline-size: calc(100% - 48px);
+        }
+        @container fetch-get (width <= 570px){
+            inline-size: 100%;
+            padding-inline-end: 10px;
+        }
+        @container fetch-get (width <= 500px){
+            flex-direction: column;
+            align-items: center;
+            padding-inline: 48px;
+            inline-size: calc(100% - 48px);
+            gap: 0px;
+        }
+        & figure{
+            inline-size: 150px;
+            & img{
+                inline-size: 100%;
+                aspect-ratio: 1 / 1;
+                border: 10px solid var(--bg-primary);
+                border-radius: 100%;
+            }
+        }
+        & article{
+            inline-size: calc(100% - 175px);
+            color: white;
+        @container fetch-get (width <= 500px){
+                inline-size: 100%;
+            }
+            & h2 { margin-block-end: 20px; }
+            & p { margin-block: 16px;  }
+            & div{
+                margin-block: 16px;
+                max-inline-size: 400px;
+                display: flex;
+                justify-content: space-between;
+                text-align: center;
+                & span strong{
+                    font-size: 14px;
+                }
+            }
+            & footer ul li{
+                list-style: none;
+                display: inline-block;
+                & a{
+                    display: block;
+                    text-decoration: none;
+                    color: inherit;
+                    padding: 4px 8px;
+                    background: var(--bg-primary);
+                    font-size: 11px;
+                    margin-block-end: 8px;
+                    margin-inline-end: 8px;
+                }
+            }
+        }
+        & h2.not-found{
+            inline-size: 100%;
+            text-align: center;
+            color: white;
+        }
+    }
+}
