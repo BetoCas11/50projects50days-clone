@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css?family=Muli&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    --primary-color: #3b3b98;
+    block-size: 100vb;
+    align-content: center;
+    background-color: var(--primary-color);
+    font-family: 'Muli', sans-serif;
+    color: white;
+    padding: 10px;
+    & section{
+        inline-size: 350px;
+        max-inline-size: 100%;
+        block-size: 375px;
+        margin-inline: auto;
+        background-color: #23235b;
+        padding: 20px;
+        box-shadow: 0px 2px 10px rgba(255, 255, 255, 0.2);
+        & header{
+            text-align: center;
+            margin-block: 10px 20px;
+        }
+        & div{
+            inline-size: 100%;
+            block-size: 50px;
+            padding: 6px 2px;
+            background-color: #151537;
+            --size-output: 265px;
+            display: flex;
+            margin-block-end: 15px;
+            & output{
+                display: inline-block;
+                inline-size: 85%;
+                block-size: 100%;
+                background-color: transparent;
+                letter-spacing: 1px;
+                font-size: 18px;
+                align-content: center;
+                overflow: hidden;
+            }
+            & button{
+                inline-size: 15%;
+                block-size: 100%;
+                background-color: var(--primary-color);
+                color: white;
+                font-size: 20px;
+                cursor: pointer;
+                border: none;
+                & i{
+                    inline-size: 100%;
+                    block-size: 100%;
+                    align-content: center;
+                }
+            }
+        }
+        & form{
+            --size-input: 66px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            row-gap: 15px;
+            & label{
+                display: inline-block;
+                inline-size: calc(100% - var(--size-input));
+            }
+            & input[type="number"]{
+                inline-size: var(--size-input);
+                block-size: 21px;
+            }
+            & button{
+                inline-size: 100%;
+                padding: 8px 12px;
+                color: white;
+                background-color: var(--primary-color);
+                border: none;
+                font-family: inherit;
+                font-size: inherit;
+                cursor: pointer;
+            }
+        }
+    }
+}
