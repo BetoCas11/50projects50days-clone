@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    block-size: 100vb;
+    align-content: center;
+    font-family: 'Roboto', sans-serif;
+}
+
+header {
+    text-align: center;
+    font-size: 24px;
+    margin-block: 20px;
+    & h1{font-size: inherit;}
+}
+
+section{
+    inline-size: max-content;
+    margin-inline: auto;
+    margin-block-start: 30px;
+    & div.btn-toggle{
+        margin-block: 10px;
+        & button{
+            inline-size: 80px;
+            block-size: 40px;
+            border-radius: 50px;
+            border: none;
+            background-color: #d0d0d0;
+            margin-inline: 15px;
+            cursor: pointer;
+            position: relative;
+            transition: background-color 300ms linear ;
+            &:has( input:checked){
+                background-color: #8e44ad;
+                &::before{
+                    translate: calc(100% + 6px) 0;
+                    animation: incrementCircle 300ms linear;
+                }
+            }
+            &::before{
+                content: '';
+                position: absolute;
+                inline-size: 34px;
+                aspect-ratio: 1 / 1;
+                left: 3px;
+                top: 3px;
+                background-color: white;
+                border-radius: 100%;
+                transition: translate 300ms linear;
+            }
+
+        }
+        & label{
+            display: inline-block;
+            translate: 0 calc((-100%) + 7px);
+        }
+    }
+}
+
+@keyframes incrementCircle {
+    0%, 100%{
+        scale: 100%;
+    }
+    50%{
+        scale: 120%;
+    }
+}
