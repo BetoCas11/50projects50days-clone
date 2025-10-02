@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;400&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+    background-color: #7bdaf3;
+    font-family: 'Poppins', sans-serif;
+}
+button{
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+}
+header{
+    --bg-button: #9ec862;
+    inline-size: 100%;
+    text-align: end;
+    padding-inline-end: 16px;
+    margin-block: 16px;
+    position: fixed;
+    & button{
+        block-size: 31px;
+        padding: 8px 16px;
+        background-color: var(--bg-button);
+        color: white;
+        border-radius: 3px;
+    }
+}
+
+main{
+    --size-textArea: 100%;
+    block-size: 100vb;
+    padding-block-start: 63px;
+    padding-inline: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 400px);
+    grid-auto-rows: max-content;
+    gap: 20px 40px;
+    & article{
+        inline-size: 400px;
+        block-size: 436px;
+        padding-block-end: 10px;
+        background-color: white;
+        box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.1);
+        &.mode-edit{
+            block-size: 400px;
+        }
+        & header{
+            background-color: var(--bg-button);
+            margin-block: 0;
+            position: static;
+            padding: 8px;
+            & button{
+                font-size: 16px;
+                inline-size: max-content;
+                block-size: max-content;
+                padding: 0;
+                margin-inline-end: 10px;
+            }
+        }
+        & textarea{
+            inline-size: 100%;
+            block-size: calc(var(--size-textArea) - 43px);
+            resize: none;
+            border: none;
+            padding-inline: 20px;
+            padding-block-start: 20px;
+            scrollbar-width: none;
+            font-family: inherit;
+            font-size: 20px;
+            &:read-only{
+                font-size: 1rem;
+            }
+            &:focus{
+                outline: none;
+                scrollbar-width: thin;
+            }
+        }
+    }
+}
