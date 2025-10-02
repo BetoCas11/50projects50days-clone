@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    block-size: 100vb;
+    align-content: center;
+    font-family: 'Roboto', sans-serif;
+    & section{
+        --duration-animation: 950ms;
+        inline-size: 250px;
+        block-size: 50px;
+        margin-inline: auto;
+        text-align: center;
+        align-content: center;
+        position: relative;
+        overflow: hidden;
+        &:first-of-type{
+            & > *{
+                display: inline-block;
+                font-size: 50px;
+            }
+            & span{
+                color: #3699db;
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                translate: 90% 10%;
+                rotate: 90deg;
+                animation: rotateNumbers var(--duration-animation) ease-out ;
+                &:first-of-type{ animation-delay: calc(var(--duration-animation) * 3);}
+                &:nth-of-type(2) { animation-delay: calc(var(--duration-animation) * 2); }
+                &:nth-of-type(3) { animation-delay: calc(var(--duration-animation) * 1); }
+            }
+            & p{
+                font-size: 32px;
+                font-weight: bold;
+                opacity: 0;
+                scale: 0;
+                animation: showReset var(--duration-animation) ease-in-out calc(var(--duration-animation) * 4) forwards;
+            }
+            & input{ display: none ;}
+        }
+        & h4{
+            font-size: 20px;
+            animation: hiddenText var(--duration-animation) ease-in-out calc(var(--duration-animation) * 4) forwards;
+        }
+        & button[type='button']{
+            opacity: 0;
+            padding: 1px 6px;
+            cursor: pointer;
+            animation: showReset var(--duration-animation) ease-in-out calc(var(--duration-animation) * 4) forwards;
+        }
+    }
+}
+
+@keyframes rotateNumbers {
+    30%{
+        rotate: 0deg;
+        translate: -50% -50%;
+    }
+    40%{
+        transform-origin: bottom left;
+        rotate: -15deg;
+    }
+    45%{rotate: 2deg;}
+    50% {
+        transform-origin: right bottom;
+        rotate: 15deg;
+    }
+    55%, 60%{
+        transform-origin: right bottom;
+        rotate: 15deg;
+    }
+    100%{
+        transform-origin:  bottom;
+        rotate: -90deg;
+        translate: -100% -38%;
+    }
+}
+@keyframes showReset{
+    70%{
+        scale: 1.4;
+    }
+    100%{
+        scale: 1;
+        opacity: 100%;
+    }
+}
+@keyframes hiddenText{
+    from{
+        scale: 1;
+    }
+    to{
+        scale: 0;
+    }
+}
