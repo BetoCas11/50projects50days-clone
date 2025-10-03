@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    block-size: 100vb;
+    align-content: center;
+    font-family: 'Roboto', sans-serif;
+    & section{
+        max-inline-size: 500px;
+        margin-inline: auto;
+        overflow: hidden;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        &:first-of-type{
+            --move-element: 0%;
+            block-size: 500px;
+            display: flex;
+            & figure{
+                flex-shrink: 0;
+                inline-size: 100%;
+                block-size: 100%;
+                transition: translate 500ms ease-in-out;
+                translate: var(--move-element) 0;
+                & img{
+                    inline-size: 100%;
+                    block-size: 100%;
+                    object-fit: cover;
+                }
+            }
+        }
+        &:last-of-type button{
+            --size-button: 49.5%;
+            --separation: calc(100% - (var(--size-button) * 2));
+            padding: 8px;
+            background-color: #7547a3;
+            color: white;
+            inline-size: var(--size-button);
+            border: none;
+            cursor: pointer;
+            &:hover{opacity: 80%;}
+            &:first-of-type{margin-inline-end: var(--separation);}
+            &:last-of-type{margin-inline-end: calc(var(--separation) - var(--size-button));}
+        }
+
+    }
+}
