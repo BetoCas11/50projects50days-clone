@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css?family=Open+Sans&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+main{
+    font-family: 'Open Sans', sans-serif;
+    block-size: 100vb;
+    background-color: #9b59b6b3;
+    align-content: center;
+    & article{
+        --size-bar: 60px;
+        --path-img: url('https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1053&q=80');
+        inline-size: 340px;
+        block-size: 600px;
+        background-color: #fff;
+        border-radius: 15px;
+        border: 3px solid white;
+        margin-inline: auto;
+        & section{
+            inline-size: 100%;
+            block-size: calc(100% - 60px);
+            & figure{
+                block-size: 100%;
+                background: var(--path-img) center center / cover;
+                transition: background 400ms ease;
+            }
+        }
+        & nav{
+            block-size: var(--size-bar);
+            align-content: center;
+            display: flex;
+            & button{
+                font-family: inherit;
+                padding: 10px;
+                flex: 1;
+                background-color: transparent;
+                border: none;
+                cursor: pointer;
+                color: #777;
+                font-size: 12px;
+                &:hover{color: #8e44ad;}
+                &.selected{
+                    color: #8e44ad;
+                }
+                & i{
+                    inline-size: 100%;
+                    font-size: 16px;
+                    margin-block-end: 4px;
+                }
+            }
+        }
+    }
+}
