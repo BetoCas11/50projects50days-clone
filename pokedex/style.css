@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css?family=Lato:300,400&display=swap');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+    font-family: 'Lato', sans-serif;
+    block-size: 100vb;
+    background: linear-gradient(to right, #d4d3dd, #efefbb);
+}
+header{
+    text-align: center;
+    letter-spacing: 3px;
+    padding-block: 21.5px;
+}
+
+main{
+    max-inline-size: 1200px;
+    margin-inline: auto;
+    padding-block-end: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 160px);
+    grid-auto-rows: 262px;
+    place-content: center;
+    gap: 20px;
+    & figure{
+        --bg-card: #F5F5F5;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(100, 100, 100, 0.5);
+        padding: 20px;
+        background-color: var(--bg-card);
+        &.grass{--bg-card: #DEFDE0}
+        &.fire{--bg-card: #FDDFDF;}
+        &.electric{--bg-card: #FCF7DE;}
+        &.water{--bg-card: #DEF3FD;}
+        &.ground{--bg-card: #f4e7da;}
+        &.rock{--bg-card: #d5d5d4;}
+        &.fairy{--bg-card: #fceaff;}
+        &.poison{--bg-card: #98d7a5;}
+        &.bug{--bg-card: #f8d5a3;}
+        &.dragon{--bg-card: #97b3e6;}
+        &.psychic{--bg-card: #eaeda1;}
+        &.flying{--bg-card: #F5F5F5;}
+        &.fighting{--bg-card: #E6E0D4;}
+        &.normal{--bg-card: #F5F5F5;}
+        & > *{
+            margin-inline: auto;
+        }
+        & img{
+            display: block;
+            inline-size: 120px;
+            aspect-ratio: 1 / 1;
+            border-radius: 100%;
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+        & figcaption{
+            text-align: center;
+            margin-block-start: 20px;
+            & span{
+                background-color: rgba(0, 0, 0, 0.1);
+                padding: 5px 10px;
+                border-radius: 10px;
+                font-size: 12.8px;
+            }
+            & h2{
+                margin-block: 15px 7px;
+                font-size: 1.17em;
+            }
+            & p{
+                font-size: smaller;
+            }
+        }
+    }
+}
