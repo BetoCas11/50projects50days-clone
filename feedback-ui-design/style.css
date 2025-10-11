@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css?family=Montserrat&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    block-size: 100vb;
+    align-content: center;
+    background-color: #fef9f2;
+    font-family: 'Montserrat', sans-serif;
+    & section{
+        max-inline-size: 400px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        border-radius: 4px;
+        text-align: center;
+        padding: 30px;
+        margin-inline: auto;
+        font-size: 90%;
+        & :where(header, div){margin-block-end: 20px;}
+        & header{
+            font-weight: bolder;
+            line-height: 20px;
+            & .heart{
+                font-size: 50px;
+                color: red;
+                margin-block-end: 10px;
+                scale: 110% 100%;
+            }
+        }
+        & div{
+            display: flex;
+            gap: 5px;
+            &:has(:only-child){
+                justify-content: center;
+            }
+            & figure{
+                padding: 20px;
+                flex: 1;
+                cursor: pointer;
+                &:hover{
+                    border-radius: 4px;
+                    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                }
+                & img{
+                    inline-size: 40px;
+                    aspect-ratio: 1 / 1;
+                }
+                & figcaption{
+                    margin-block-start: 10px;
+                }
+                &.selected-rating{
+                    border-radius: 4px;
+                    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                }
+            }
+        }
+        & footer button{
+            background-color: #302d2b;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 12px 30px;
+            cursor: pointer;
+            &:active{scale: 90%;}
+        }
+    }
+}
