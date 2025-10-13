@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css?family=Muli&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Muli', sans-serif;
+    text-transform: uppercase;
+
+}
+main{
+    block-size: 100vb;
+    align-content: center;
+    & figure{
+        inline-size: 165px;
+        margin-inline: auto;
+        & img{inline-size: 100%;}
+        & figcaption{
+            margin-block: 16px;
+        }
+    }
+}
+
+aside{
+    --padding-size: 40px;
+    --size-menu: 90%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    inline-size: 50px;
+    block-size: 100%;
+    transition: inline-size 300ms ease-in-out 600ms;
+    &:has(button input:checked){
+        inline-size: 480px;
+        max-inline-size: 100%;
+        background-color: #fff;
+        transition-delay: 0ms;
+        &::before{
+            inline-size: calc(var(--size-menu) + 5%);
+        }
+        & button {
+            position: absolute;
+            right: calc(var(--padding-size) * 2);
+            top: calc(var(--padding-size) - 10px);
+            z-index: 3;
+            & label div{
+                rotate: 45deg;
+                opacity: 30%;
+                &::before{
+                    rotate: 270deg;
+                    bottom: 0;
+                }
+                &::after{display: none;}
+            }
+        }
+        & menu{
+            translate: 0 0;
+            inline-size: var(--size-menu);
+            transition-delay: 600ms;
+        }
+        &::after{
+            inline-size: 100%;
+            transition-delay: 0s;
+        }
+    }
+    &::before,&::after{
+        position: absolute;
+        z-index: 1;
+        content: '';
+        inline-size: 0;
+        block-size: 100%;
+        background-color: red;
+        transition: inline-size 300ms ease-in-out ;
+    }
+    &::before{transition-delay: 300ms;}
+    & button{
+        position: absolute;
+        border: none;
+        block-size: 20px;
+        margin-inline-start: 10px;
+        margin-block-start: 10px;
+        background-color: transparent;
+        & label {
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            padding: 1px 6px;
+            align-content: center;
+            cursor: pointer;
+            & div{
+                inline-size: 18px;
+                block-size: 3px;
+                border-radius: 5px;
+                background-color: black;
+                position: relative;
+                &::before,&::after{
+                    position: absolute;
+                    left: 0;
+                    content: '';
+                    inline-size: 100%;
+                    block-size: 100%;
+                    background-color: inherit;
+                    border-radius: inherit;
+                    background-color: inherit;
+                }
+                &::before{bottom: -190%;}
+                &::after{top: -190%;}
+            }
+            }
+    }
+    & menu{
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        padding: var(--padding-size);
+        overflow: hidden;
+        block-size: 100%;
+        background-color: #fff;
+        translate: -100% 0;
+        transition: translate 300ms ease-in-out 0ms,
+                    inline-size 300ms ease-in-out 0ms;
+        & li{
+            list-style: none;
+            font-size: 14px;
+            margin-block: 20px;
+            & ul{
+                padding-inline-start: 20px;
+                & a{
+                    text-decoration: none;
+                    color: inherit;
+                }
+            }
+
+        }
+    }
+    &::after{
+        z-index: 0;
+        background-color: black;
+        transition-delay: 600ms;
+    }
+}
