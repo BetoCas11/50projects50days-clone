@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{font-family: 'Roboto', sans-serif;}
+
+header{
+    text-align: center;
+    padding-block-start: 22px;
+    margin-block-end: 22px;
+}
+ main{
+    --size-header: 82px;
+    max-inline-size: 1000px;
+    margin-inline: auto;
+    padding-block-end: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 300px);
+    grid-auto-rows: 300px;
+    justify-content: center;
+    gap: 20px;
+    & figure img{
+      inline-size: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+ }
