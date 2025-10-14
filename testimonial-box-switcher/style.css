@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css?family=Montserrat');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main{
+    block-size: 100vb;
+    align-content: center;
+    background-color: #f4f4f4;
+    padding-inline: 10px;
+    font-family: 'Montserrat', sans-serif;
+    container: size-main / inline-size;
+    & article{
+        --change-user: 10s;
+        max-inline-size: 768px;
+        margin-inline: auto;
+        background-color: #476ce4;
+        color: white;
+        border-radius: 15px;
+        padding: 50px 80px;
+        position: relative;
+        @container size-main (width <= 748px){
+            padding: 20px 30px;
+        }
+        & i{
+            position: absolute;
+            top: 66px;
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.3);
+            @container size-main (width <= 748px){
+                &:first-of-type,&:last-of-type{
+                    display: none;
+                }
+            }
+            &:first-of-type{left: 90%;}
+            &:last-of-type{right: 90%;}
+        }
+        & div.timeline{
+            inline-size: 0%;
+            block-size: 4px;
+            background-color: #fff;
+            animation: increment-timeline var(--change-user) linear infinite;
+        }
+        & section{
+            &:first-of-type{
+                line-height: 28px;
+                text-align: justify;
+                padding-block-start: 16px;
+                margin-block-end: 16px;
+            }
+            &:last-of-type{
+                & figure{
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    column-gap: 10px;
+                    & img{
+                        inline-size: 75px;
+                        aspect-ratio: 1 / 1;
+                        border-radius: 100%;
+                    }
+                    & figcaption p{
+                        margin-block: 10px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes increment-timeline {
+    to{
+        inline-size: 100%;
+    }
+}
