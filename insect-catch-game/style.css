@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+button {
+    font-family: inherit;
+    border: 0;
+}
+
+main{
+    --primary-color: #516dff;
+    block-size: 100vb;
+    background-color: var(--primary-color);
+    overflow: hidden;
+    font-family: 'Press Start 2P', sans-serif;
+    color: white;
+    & section{
+        --next-section: -100vb;
+        block-size: 100%;
+        align-content: center;
+        text-align: center;
+        transition: translate 500ms ease-out;
+        &:has( button label input:checked){
+            translate: 0 var(--next-section);
+            & + :nth-of-type(2){
+                translate: 0 var(--next-section);
+            }
+        }
+        &:first-of-type{
+            & header{margin-block-end: 30px;}
+            & button {
+                &:hover{opacity: 90%;}
+                & label{
+                    display: block;
+                    padding: 15px 20px;
+                    color: var(--primary-color);
+                    cursor: pointer;
+                }   
+            }
+        }
+        &:nth-of-type(2){
+            overflow-y: scroll;
+            scrollbar-width: none;
+            & header{
+                line-height: 1.4;
+                margin-block-end: 30px;
+                & h2{
+                    font-size: 32px;
+                }
+            }
+            & div{
+                display: flex;
+                gap: 25px;
+                justify-content: center;
+                flex-wrap: wrap;
+                & figure{
+                    inline-size: 150px;
+                    aspect-ratio: 1 / 1;
+                    padding-inline: 6px;
+                    align-content: center;
+                    border: 2px solid white;
+                    cursor: pointer;
+                    &:hover{
+                        background-color: white;
+                        color: var(--primary-color);
+                    }
+                    & figcaption{
+                        font-size: 13px;
+                    }
+                    & img{
+                        inline-size: 100px;
+                        aspect-ratio: 1 / 1;
+                        object-fit: contain;
+                    }
+                }
+            }
+            &.init-game{
+                --next-section: -200vb;
+                & + section{
+                    --next-section: -200vb;
+                    translate: 0 var(--next-section);
+                }
+            }
+        }
+        &:last-of-type{
+            & header{
+                display: flex;
+                justify-content: space-between;
+                padding-inline: 20px;
+                padding-block-start: 38px;
+                & p{
+                    font-size: 19px;
+                    font-weight: bold;
+                }
+            }
+            & div.game-container{
+                --block-size-header: 57px;
+                block-size: calc(100% - var(--block-size-header));
+                position: relative;
+                & h5{
+                    inline-size: 100%;
+                    position: absolute;
+                    z-index: 2;
+                    top: 0%;
+                    background-color: rgba(0, 0, 0, 0.5);
+                    padding: 20px;
+                    animation: downMessage 400ms ease-in forwards;
+                    & p{
+                        line-height: 1.7;
+                    }
+                }
+                & img{
+                    --random-position-top: 0%;
+                    --random-position-left: 0%;
+                    --scale-init: 100%;
+                    --rotate-insect: 0deg;
+                    inline-size: 100px;
+                    aspect-ratio: 1 / 1;
+                    cursor: pointer;
+                    position: absolute;
+                    top: var(--random-position-top);
+                    left: var(--random-position-left);
+                    scale: var(--scale-init);
+                    rotate: var(--rotate-insect);
+                    transition: scale 300ms ease-in-out;
+                }
+            }
+        }
+
+    }
+}
+
+@keyframes downMessage {
+    to{
+        top: 15%;
+    }
+}
